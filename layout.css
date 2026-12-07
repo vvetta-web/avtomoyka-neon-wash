@@ -1,0 +1,195 @@
+.s-faq {
+  width: 100%;
+  max-width: none;
+}
+
+.s-faq details p {
+  max-width: 76ch;
+}
+
+.s-contacts {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.s-contacts__actions {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.s-hero__widget {
+  position: static;
+  min-width: 0;
+  scroll-margin-top: 78px;
+}
+
+.s-hero h1 {
+  hyphens: none;
+}
+
+.s-hero__photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  outline: 1px solid var(--hair);
+  outline-offset: -1px;
+  border-radius: var(--r);
+}
+
+.s-hero__photo img {
+  border: 0;
+  border-radius: 0;
+}
+
+.s-hero__photo figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-size: .75rem;
+}
+
+.s-hero__photo figcaption a {
+  text-underline-offset: .15em;
+}
+
+.s-booking-note {
+  color: var(--c-ink-soft);
+  font-size: .86rem;
+}
+
+.s-widget [data-s-days],
+.s-widget [data-s-times] {
+  display: grid;
+  grid-template-columns: repeat(var(--booking-columns), minmax(0, 1fr));
+}
+
+.s-widget [data-s-days] {
+  --booking-columns: 4;
+}
+
+.s-widget [data-s-times] {
+  --booking-columns: 6;
+}
+
+.s-widget :is([data-s-days], [data-s-times]) .s-chip {
+  justify-content: center;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+.s-widget [data-s-times] .s-demo {
+  grid-column: 1 / -1;
+}
+
+.s-widget .s-bubble {
+  margin-inline: 0;
+  border-radius: var(--r);
+}
+
+.s-prod .s-send {
+  flex-flow: row nowrap;
+  justify-content: flex-end;
+}
+
+.s-prod .s-send .s-btn {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 961px) {
+  .s-hero {
+    align-items: stretch;
+    padding-top: clamp(32px, 3.2vw, 48px);
+  }
+
+  .s-hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .s-hero__photo {
+    align-self: stretch;
+    flex: 1 0 175px;
+    margin-top: 24px;
+  }
+
+  .s-hero__photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .s-hero__widget {
+    display: flex;
+  }
+
+  .s-widget {
+    width: 100%;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .s-contacts {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+@media (max-width: 960px) {
+  .s-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s-hero__photo {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .s-contacts__actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .s-contacts__actions .s-btn {
+    padding-inline: .5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .s-widget [data-s-days] {
+    --booking-columns: 2;
+  }
+
+  .s-widget [data-s-times] {
+    --booking-columns: 3;
+  }
+
+  .s-contacts {
+    padding-inline: 16px;
+  }
+
+  .s-contacts__actions {
+    gap: 6px;
+  }
+
+  .s-contacts__actions .s-btn,
+  .s-prod .s-send .s-btn {
+    padding-inline: .5rem;
+    font-size: .79rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .s-contacts__actions .s-btn {
+    padding-inline: .375rem;
+  }
+}
